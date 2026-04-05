@@ -1,4 +1,4 @@
-import React, { useState, useEffect, use } from "react";
+import React, { useState, useEffect, useRef} from "react";
 
 
 // class Timer extends React.Component {
@@ -72,22 +72,27 @@ import React, { useState, useEffect, use } from "react";
 export function Timer({startSeconds = 0}) {
     const [seconds, setSeconds] = useState(startSeconds);
     const [isRunning, setIsRunning] = useState(true);
-    // const intervalId = null;
+    const intervalRef = useRef(null);
+    
 
     useEffect(() => {
         // тіло useeffect = методу життєвого циклу такого як вілмаунт
         if (!isRunning) {
-            return 
+            clearInterval(intervalRef.current)
+            intervalRef.current = null;
+            return
         }
-        const intervalId = setInterval(() => {
+        intervalRef.current = setInterval(() => {
         setSeconds((prev) => (
             prev + 1
         ));
+        console.log(intervalRef)
      }, 1000);
 
      // ретурн це анмаунт. 
 
-     return () => {clearInterval(intervalId)}
+     return () => {clearInterval(intervalRef.current); intervalRef.current = null;}
+     
 
      // квадратні дужки якщо вони пусті вони відпрацють при запуску сторінки
      //  один раз а якщо вони не пусті воно буде працювати як підписка в соц мережах

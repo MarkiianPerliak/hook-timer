@@ -1,5 +1,5 @@
 import { useState, useContext} from 'react'
-import LanguageContext from './Contexts/Language.jsx'
+import {LanguageContext} from './Contexts/Language.jsx'
 import {Timer} from './Components/Timer'
 
 
